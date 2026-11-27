@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Registro - Reported Speech Activity</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 380px;
+    }
+    .header-title {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .header-title h2 { margin: 0; color: #007bff; }
+    .header-title p { margin: 5px 0 0; font-size: 0.85rem; color: #666; }
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #eee;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      color: #666;
+      font-weight: bold;
+      width: 50%;
+    }
+    .tab-btn.active {
+      color: #007bff;
+      border-bottom: 2px solid #007bff;
+    }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; font-weight: 600; color: #333; }
+    input {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 0.8rem;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+    button[type="submit"]:hover { background: #0056b3; }
+    .hidden { display: none; }
+    #message { margin-top: 1rem; text-align: center; font-size: 0.9rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header-title">
+    <h2>Emerald Group</h2>
+    <p>Reported Speech in News • Level B2[cite: 1, 2]</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabLogin">Iniciar Sesión</button>
+    <button class="tab-btn" id="tabRegister">Registrarse</button>
+  </div>
+
+  <!-- FORMULARIO DE LOGIN -->
+  <form id="loginForm">
+    <div class="form-group">
+      <label for="loginEmail">Correo Electrónico:</label>
+      <input type="email" id="loginEmail" required placeholder="ejemplo@correo.com">
+    </div>
+    <div class="form-group">
+      <label for="loginPassword">Contraseña:</label>
+      <input type="password" id="loginPassword" required placeholder="••••••">
+    </div>
+    <button type="submit">Ingresar y Marcar Asistencia</button>
+  </form>
+
+  <!-- FORMULARIO DE REGISTRO -->
+  <form id="registerForm" class="hidden">
+    <div class="form-group">
+      <label for="regNombre">Nombre Completo:</label>
+      <input type="text" id="regNombre" required placeholder="Nombre y Apellido">
+    </div>
+    <div class="form-group">
+      <label for="regEmail">Correo Electrónico:</label>
+      <input type="email" id="regEmail" required placeholder="ejemplo@correo.com">
+    </div>
+    <div class="form-group">
+      <label for="regPassword">Contraseña:</label>
+      <input type="password" id="regPassword" required placeholder="Crea una contraseña">
+    </div>
+    <button type="submit">Registrar Estudiante</button>
+  </form>
+
+  <div id="message"></div>
+</div>
+
+<script src="inicio_sesion.js"></script>
+</body>
+</html>

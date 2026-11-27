@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Reported Speech Class</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Barra Superior */
+    .navbar {
+      background: #007bff;
+      color: white;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .navbar h2 { margin: 0; font-size: 1.2rem; }
+    .user-info { font-size: 0.9rem; }
+
+    /* Contenedor Principal */
+    .container {
+      display: flex;
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 20px auto;
+      gap: 20px;
+      padding: 0 15px;
+      box-sizing: border-box;
+    }
+
+    /* Menú de Opciones */
+    .sidebar {
+      width: 240px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 1.2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      height: fit-content;
+    }
+    .sidebar h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+    .menu-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.5rem;
+      border: none;
+      background: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #444;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .menu-opt:hover { background: #eef6ff; color: #007bff; }
+    .menu-opt.active { background: #007bff; color: white; }
+
+    /* Adaptación a Celulares */
+    @media (max-width: 768px) {
+      .container { flex-direction: column; margin: 10px auto; }
+      .sidebar { width: 100%; box-sizing: border-box; padding: 0.8rem; }
+      .sidebar h3 { display: none; }
+      .menu-list { display: flex; overflow-x: auto; gap: 8px; }
+      .menu-opt { white-space: nowrap; margin-bottom: 0; padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+    }
+
+    /* Área de Contenido */
+    .content-area {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .hidden { display: none !important; }
+    .section-title { color: #007bff; margin-top: 0; border-bottom: 2px solid #eef6ff; padding-bottom: 10px; }
+
+    .grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .grammar-table th, .grammar-table td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+    .grammar-table th { background-color: #007bff; color: white; }
+    .highlight-box {
+      background: #eef6ff;
+      border-left: 4px solid #007bff;
+      padding: 12px 15px;
+      margin: 15px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .activity-card {
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .badge-time {
+      background: #6c757d;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      float: right;
+    }
+    .btn-action {
+      padding: 0.65rem 1.2rem;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+    .btn-action:hover { background: #0056b3; }
+    textarea {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <h2>Emerald Group • Reported Speech</h2>
+    <div class="user-info">
+      <span>Hola, <strong id="userNameDisplay">Estudiante</strong></span> | 
+      <a href="/" style="color: white; text-decoration: underline;" onclick="logout()">Salir</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- MENÚ DE OPCIONES -->
+    <aside class="sidebar">
+      <h3>Menú de Opciones</h3>
+      <div class="menu-list">
+        <button class="menu-opt active" id="optExplanation">📘 Explicación</button>
+        <button class="menu-opt" id="optActivities">✏️ Activity</button>
+        <button class="menu-opt" id="optResources">🔗 Recursos</button>
+        <button class="menu-opt" id="optStatus">✅ Asistencia</button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="content-area">
+
+      <!-- OPCIÓN 1: EXPLICACIÓN -->
+      <section id="secExplanation">
+        <h2 class="section-title">📢 Grammar Topic: Reported Speech in News</h2>
+        <p>El <strong>Reported Speech</strong> (estilo indirecto) se utiliza para contar lo que otra persona ha dicho sin citar sus palabras exactas[cite: 2]. En noticias se usan verbos como <strong>say</strong>, <strong>claim</strong> y <strong>announce</strong>[cite: 2].</p>
+
+        <div class="highlight-box">
+          <strong>Direct Speech:</strong> "The reporter gathers the news," he said.<br>
+          <strong>Reported Speech:</strong> He said that the reporter gathered the news.
+        </div>
+
+        <h4>1. Cambios en Tiempos Verbales (Backshifting)</h4>
+        <table class="grammar-table">
+          <thead>
+            <tr><th>Direct Speech</th><th>Reported Speech</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Present Simple <em>(I work)</em></td><td>Past Simple <em>(He worked)</em></td></tr>
+            <tr><td>Present Continuous <em>(I am working)</em></td><td>Past Continuous <em>(He was working)</em></td></tr>
+            <tr><td>Past Simple / Present Perfect</td><td>Past Perfect <em>(He had worked)</em></td></tr>
+            <tr><td>Will <em>(I will work)</em></td><td>Would <em>(He would work)</em></td></tr>
+          </tbody>
+        </table>
+
+        <h4>2. Ejemplos con Reporting Verbs</h4>
+        <ul>
+          <li><strong>Claim:</strong> <em>The journalist claimed that the facts were verified[cite: 2].</em></li>
+          <li><strong>Announce:</strong> <em>The government announced that new measures would take effect[cite: 2].</em></li>
+        </ul>
+      </section>
+
+      <!-- OPCIÓN 2: ACTIVIDADES -->
+      <section id="secActivities" class="hidden">
+        <h2 class="section-title">📝 Class Activities (Four Skills - 40 Min)[cite: 3, 4]</h2>
+
+        <div class="activity-card">
+          <h4>A. Listening Activity <span class="badge-time">8 min</span></h4>
+          <p>Listen to the audio carefully and answer the questions.</p>
+          <audio controls preload="metadata" style="width: 100%; margin: 12px 0; border-radius: 8px;">
+  <source src="/media/listening_reported_speech.mp3" type="audio/mpeg">
+  Tu navegador no soporta la reproducción de audio.
+</audio>
+        </div>
+
+        <div class="activity-card">
+          <h4>B. Reading Activity <span class="badge-time">5 min</span></h4>[cite: 3]
+          <p>Read the main article and tell us what your opinion of that is[cite: 3].</p>
+        </div>
+
+        <div class="activity-card">
+          <h4>C. Writing Activity <span class="badge-time">5 min</span></h4>[cite: 3]
+          <p>Write a text about whatever topic using reported speech[cite: 3]:</p>
+          <textarea id="writingText" rows="3" placeholder="Example: The president announced that the economy had grown..."></textarea>
+          <button class="btn-action" onclick="submitWriting()">Guardar Noticia en BD</button>
+          <p id="writingStatus" style="margin-top: 8px; font-weight: bold; font-size: 0.9rem;"></p>
+        </div>
+
+        <div class="activity-card">
+          <h4>D. Speaking Activity <span class="badge-time">12 min</span></h4>[cite: 3]
+          <p>We are watching a video and speaking about what your opinion is in Google Meet[cite: 2, 3].</p>
+        </div>
+      </section>
+
+      <!-- OPCIÓN 3: RECURSOS -->
+      <section id="secResources" class="hidden">
+        <h2 class="section-title">🔗 Materiales de Clase</h2>
+        <div class="activity-card">
+          <h4>🎨 Presentación Visual en Canva</h4>[cite: 2]
+          <p>Guía visual utilizada para la explicación del tema[cite: 2].</p>
+          <button class="btn-action" onclick="window.open('https://canva.link/h66b7vrmpcsdws0', '_blank')">Abrir Canva</button>
+        </div>
+        <div class="activity-card">
+          <h4>📹 Videollamada Google Meet</h4>[cite: 2]
+          <p>Sala principal para la discusión y desarrollo de las actividades[cite: 2, 3].</p>
+          <button class="btn-action" onclick="window.open('https://meet.google.com', '_blank')">Ir a Google Meet</button>
+        </div>
+      </section>
+
+      <!-- OPCIÓN 4: ASISTENCIA -->
+      <section id="secStatus" class="hidden">
+        <h2 class="section-title">✅ Control de Asistencia</h2>
+        <div class="highlight-box" style="border-left-color: #28a745; background: #eefbf2;">
+          <h3 style="color: #28a745; margin-top: 0;">✔ Asistencia Confirmada</h3>
+          <p>Tu ingreso quedó guardado en la base de datos <strong>control_curso</strong>.</p>
+          <p><strong>Institución:</strong> St. Mary's College<br><strong>Grupo:</strong> Emerald Group (Nivel B2)</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Cargar datos de sesión
+    const savedUser = localStorage.getItem('loggedUser');
+    const savedUserId = localStorage.getItem('loggedUserId');
+
+    if (!savedUser || !savedUserId) {
+      window.location.href = '/';
+    } else {
+      document.getElementById('userNameDisplay').textContent = savedUser;
+    }
+
+    // Navegación del Menú
+    const options = [
+      { btn: 'optExplanation', sec: 'secExplanation' },
+      { btn: 'optActivities', sec: 'secActivities' },
+      { btn: 'optResources', sec: 'secResources' },
+      { btn: 'optStatus', sec: 'secStatus' }
+    ];
+
+    options.forEach(item => {
+      document.getElementById(item.btn).addEventListener('click', () => {
+        options.forEach(o => {
+          document.getElementById(o.btn).classList.remove('active');
+          document.getElementById(o.sec).classList.add('hidden');
+        });
+        document.getElementById(item.btn).classList.add('active');
+        document.getElementById(item.sec).classList.remove('hidden');
+      });
+    });
+
+    // Enviar respuesta de Writing a MySQL
+    async function submitWriting() {
+      const contenido = document.getElementById('writingText').value.trim();
+      const statusEl = document.getElementById('writingStatus');
+
+      if (!contenido) {
+        statusEl.style.color = 'red';
+        statusEl.textContent = 'Por favor escribe tu texto antes de enviar.';
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/writing', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ estudiante_id: savedUserId, contenido })
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+          statusEl.style.color = 'green';
+          statusEl.textContent = '✔ ' + data.message;
+          document.getElementById('writingText').value = '';
+        } else {
+          statusEl.style.color = 'red';
+          statusEl.textContent = data.message || 'Error al guardar';
+        }
+      } catch (err) {
+        statusEl.style.color = 'red';
+        statusEl.textContent = 'Error de conexión con el servidor.';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('loggedUser');
+      localStorage.removeItem('loggedUserId');
+    }
+  </script>
+</body>
+</html>
